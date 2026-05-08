@@ -1,0 +1,71 @@
+<!-- Contenitore principale dell'applicazione -->
+<div class="app-container">
+  <!-- Intestazione -->
+  <header class="app-header">
+    <h1>angular-reddit</h1>
+    <p class="subtitle">Mini social network per articoli</p>
+  </header>
+
+  <!-- Form per l'inserimento di nuovi articoli -->
+  <section class="form-section">
+    <h2>Posta un nuovo articolo</h2>
+    <form class="article-form">
+      <!-- Input per il titolo -->
+      <div class="form-group">
+        <label for="article-title">Titolo dell'articolo:</label>
+        <input
+          id="article-title"
+          type="text"
+          #newtitle
+          name="title"
+          placeholder="Inserisci il titolo..."
+          class="form-input"
+        />
+      </div>
+
+      <!-- Input per il link -->
+      <div class="form-group">
+        <label for="article-link">Link dell'articolo:</label>
+        <input
+          id="article-link"
+          type="url"
+          #newlink
+          name="link"
+          placeholder="Inserisci l'URL (es: https://...)"
+          class="form-input"
+        />
+      </div>
+
+      <!-- Bottone per l'invio -->
+      <button
+        type="button"
+        (click)="addArticle(newtitle, newlink)"
+        class="btn-submit"
+      >
+        Posta Articolo
+      </button>
+    </form>
+  </section>
+
+  <!-- Lista degli articoli -->
+  <section class="articles-section">
+    <h2>Articoli in primo piano</h2>
+
+    <!-- Se non ci sono articoli, mostra un messaggio -->
+    @if (articles().length === 0) {
+      <div class="no-articles">
+        <p>Nessun articolo ancora. Sii il primo a postare!</p>
+      </div>
+    }
+
+    <!-- Elenco degli articoli ordinati per voti decrescenti -->
+    <div class="articles-list">
+      @for (article of articles(); track article.title) {
+        <app-article
+          [article]="article"
+          (votesChanged)="onArticleVotesChanged()"
+        />
+      }
+    </div>
+  </section>
+</div>

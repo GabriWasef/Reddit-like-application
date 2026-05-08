@@ -1,0 +1,55 @@
+<!-- Card per un singolo articolo -->
+<div class="article-card">
+  <!-- Sezione voti (stile Reddit-like) -->
+  <div class="votes-section">
+    <!-- Pulsante upvote -->
+    <button
+      class="vote-btn vote-up"
+      (click)="voteUp()"
+      title="Aumenta i voti"
+    >
+      ▲
+    </button>
+
+    <!-- Numero di voti -->
+    <div class="votes-count">
+      {{ article.votes }}
+    </div>
+
+    <!-- Pulsante downvote -->
+    <button
+      class="vote-btn vote-down"
+      (click)="voteDown()"
+      title="Diminuisci i voti"
+    >
+      ▼
+    </button>
+  </div>
+
+  <!-- Sezione contenuto articolo -->
+  <div class="article-content">
+    <!-- Titolo dell'articolo -->
+    <h3 class="article-title">
+      {{ article.title }}
+    </h3>
+
+    <!-- Link cliccabile -->
+    <div class="article-link">
+      <a
+        [href]="article.link"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-text"
+      >
+        {{ article.link }}
+      </a>
+      <button
+        class="open-link-btn"
+        (click)="openLink()"
+        title="Apri il link"
+      >
+        ↗
+      </button>
+    </div>
+  </div>
+</div>
